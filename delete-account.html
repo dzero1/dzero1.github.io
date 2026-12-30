@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Delete your account | Devloop apps</title>
+<meta name="description" content="Delete your account in Yestie and other apps by Devloop, with everything saved in it.">
+<style>
+  :root {
+    --bg: #F4F8FD;
+    --card: #FFFFFF;
+    --text: #14181F;
+    --muted: #545E6E;
+    --line: #D9E3F0;
+    --accent: #1264DC;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0F141C;
+      --card: #19202B;
+      --text: #EEF3FA;
+      --muted: #A9B5C6;
+      --line: #2C3645;
+      --accent: #86B6FF;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: calc(env(safe-area-inset-top, 0px) + 40px) 20px calc(env(safe-area-inset-bottom, 0px) + 56px);
+  }
+  main { max-width: 680px; margin: 0 auto; }
+  .dots { display: flex; gap: 7px; margin-bottom: 20px; }
+  .dots span { width: 16px; height: 16px; border-radius: 50%; background: linear-gradient(135deg, #1264DC, #5A3FC4); }
+  .dots .open { opacity: 0.25; }
+  h1, h2 { font-family: system-ui, sans-serif; font-weight: 600; line-height: 1.25; }
+  h1 { font-size: 2.1rem; margin: 0 0 4px; }
+  h2 { font-size: 1.3rem; margin: 40px 0 8px; }
+  h3 { font-size: 1.02rem; margin: 22px 0 4px; }
+  p, ul { margin: 0 0 14px; }
+  ul { padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  a { color: var(--accent); font-weight: 600; }
+  .meta { color: var(--muted); margin-bottom: 28px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 0.9rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; margin: 24px 0; }
+  .card h2 { margin-top: 0; }
+  [hidden] { display: none !important; }
+  label { display: block; font-weight: 600; margin-bottom: 14px; }
+  input, select, button { font: inherit; width: 100%; min-height: 50px; border-radius: 14px; padding: 10px 16px; }
+  input, select { display: block; margin-top: 6px; border: 1px solid var(--muted); background: var(--bg); color: var(--text); }
+  button { border: 1px solid var(--muted); background: transparent; color: var(--text); font-weight: 600; cursor: pointer; margin-bottom: 10px; }
+  button.main { background: #1264DC; border-color: #1264DC; color: #fff; }
+  button.danger { background: #B3261E; border-color: #B3261E; color: #fff; }
+  button:disabled { opacity: 0.55; cursor: default; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .or { text-align: center; color: var(--muted); margin: 6px 0 14px; }
+  .error { color: #B3261E; font-weight: 600; }
+  @media (prefers-color-scheme: dark) { .error { color: #FFB4AB; } }
+  .who { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+  <div class="dots" aria-hidden="true"><span></span><span></span><span></span><span class="open"></span><span class="open"></span></div>
+  <h1>Delete your account</h1>
+  <p class="meta">For <span id="names"></span>, by Devloop</p>
+  <p>Sign in below to delete your account and everything saved in it. You don't need to have the app installed.</p>
+
+  <noscript><p class="error">This page needs JavaScript. You can also email info.devloop@gmail.com.</p></noscript>
+
+  <section class="card" aria-live="polite">
+    <p id="error" class="error" role="alert" hidden></p>
+    <label id="which" hidden>App <select id="app"></select></label>
+
+    <div id="signin" hidden>
+      <h2>1. Sign in to <span class="name"></span></h2>
+      <p>Use the same way as in the app.</p>
+      <button id="google" type="button">Continue with Google</button>
+      <p class="or">or</p>
+      <form id="email-form">
+        <label>Your email <input id="email" type="email" autocomplete="email" required></label>
+        <button>Send me a code</button>
+      </form>
+    </div>
+
+    <form id="code-form" hidden>
+      <h2>1. Enter the code</h2>
+      <p>If <strong id="sent" class="who"></strong> has an account in <span class="name"></span>, a code is on its way. It can take a minute, so check your spam folder too.</p>
+      <label>Code <input id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,12}" required></label>
+      <button class="main">Continue</button>
+      <button type="button" class="back">Back</button>
+    </form>
+
+    <div id="confirm" hidden>
+      <h2>2. Delete this account?</h2>
+      <p>You are signed in to <span class="name"></span> as <strong id="who" class="who"></strong>.</p>
+      <p>This deletes, straight away and for good:</p>
+      <ul id="deleted"></ul>
+      <p id="kept"></p>
+      <button id="delete" type="button" class="danger">Delete my account</button>
+      <button id="cancel" type="button">Keep my account</button>
+    </div>
+
+    <div id="done" hidden>
+      <h2>Your account is deleted</h2>
+      <p>Your <span class="name"></span> account and everything saved in it are gone. Thank you for having tried the app.</p>
+    </div>
+
+    <p id="wait">One moment…</p>
+  </section>
+
+  <h2>In the app</h2>
+  <p id="steps"></p>
+
+  <h2>What is kept</h2>
+  <p>Our providers may keep technical logs and backups for a limited time. The <a id="policy">privacy policy</a> of <span class="name"></span> explains more.</p>
+
+  <h2>Can't sign in?</h2>
+  <p>Email <a href="mailto:info.devloop@gmail.com?subject=Delete%20my%20account">info.devloop@gmail.com</a> from the address of your account, and say which app it is. We may ask you to confirm that the account is yours, and we will delete it within 30 days.</p>
+
+  <footer>© 2026 Devloop.</footer>
+</main>
+
+<script>
+// One entry for each app. An app needs a Supabase project with Google and email sign-in, a function delete_account()
+// that deletes the user who calls it, and the address of this page in its Redirect URLs.
+// The key is the publishable one, which is made to be public. Never put a secret or service_role key here.
+const APPS = [
+  {
+    id: 'yestie',
+    name: 'Yestie',
+    url: 'https://ngzucyjtwjrjezpyvdkz.supabase.co',
+    key: 'sb_publishable_8qshEr0i1rJ_P1H0ogR4UQ_-W2z-H0Y',
+    deleted: ['Your email address, and your name and picture if you signed in with Google', 'Your challenges, progress and notes in your account'],
+    kept: 'Challenges, photos and recordings on your phone are not touched. Delete them in the app, or uninstall it.',
+    steps: 'Open Yestie, tap your account at the top of Home, and choose Delete my account.',
+    policy: 'yestie-privacy-policy.html',
+  },
+]
+
+const $ = (id) => document.getElementById(id)
+const here = location.origin + location.pathname
+const asked = new URLSearchParams(location.search)
+const memory = (() => { try { return JSON.parse(sessionStorage.getItem('delete-account')) || {} } catch { return {} } })()
+let app = APPS.find((a) => a.id === (asked.get('code') || asked.get('error') ? memory.app : asked.get('app'))) || APPS[0]
+let token = null // Only kept in this page, so closing it signs you out
+
+const steps = ['signin', 'code-form', 'confirm', 'done', 'wait']
+function show(step) {
+  for (const s of steps) $(s).hidden = s !== step
+  $('which').hidden = APPS.length < 2 || step !== 'signin'
+  const heading = $(step).querySelector('h2')
+  if (heading && step !== 'signin') { heading.tabIndex = -1; heading.focus() }
+}
+function fail(text) { $('error').textContent = text; $('error').hidden = !text }
+function useApp() {
+  for (const el of document.querySelectorAll('.name')) el.textContent = app.name
+  $('steps').textContent = app.steps
+  $('kept').textContent = app.kept
+  $('policy').href = app.policy
+  $('deleted').replaceChildren(...app.deleted.map((t) => Object.assign(document.createElement('li'), { textContent: t })))
+}
+
+async function call(path, body, method = 'POST') {
+  const res = await fetch(app.url + path, {
+    method,
+    headers: { apikey: app.key, 'content-type': 'application/json', ...(token && { authorization: `Bearer ${token}` }) },
+    body: body && JSON.stringify(body),
+  })
+  const data = await res.json().catch(() => null)
+  if (!res.ok) throw Object.assign(new Error('refused'), { status: res.status, code: data?.error_code || data?.code })
+  return data
+}
+const explain = (e) => (e.status === 429 ? 'Too many tries. Wait a few minutes and try again.'
+  : e.status ? 'That did not work. Please try again.' : 'No connection. Check your internet and try again.')
+/** Runs a job with all buttons off, and shows what went wrong. */
+async function attempt(job, say = explain) {
+  fail('')
+  const buttons = [...document.querySelectorAll('button')]
+  buttons.forEach((b) => { b.disabled = true })
+  try { await job() } catch (e) { fail(say(e)) }
+  buttons.forEach((b) => { b.disabled = false })
+}
+
+const base64 = (bytes) => btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '')
+/** A secret that stays in this browser, so the answer from Google or the email only works here. */
+async function challenge() {
+  const verifier = base64(crypto.getRandomValues(new Uint8Array(32)))
+  sessionStorage.setItem('delete-account', JSON.stringify({ app: app.id, verifier }))
+  return base64(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier))))
+}
+async function signedIn(session) {
+  token = session.access_token
+  const user = session.user || await call('/auth/v1/user', undefined, 'GET')
+  $('who').textContent = user.email
+  show('confirm')
+}
+
+$('google').onclick = () => attempt(async () => {
+  const query = new URLSearchParams({ provider: 'google', redirect_to: here, code_challenge: await challenge(), code_challenge_method: 's256', prompt: 'select_account' })
+  location.assign(`${app.url}/auth/v1/authorize?${query}`)
+})
+$('email-form').onsubmit = (e) => {
+  e.preventDefault()
+  const email = $('email').value.trim()
+  attempt(async () => {
+    try {
+      await call(`/auth/v1/otp?redirect_to=${encodeURIComponent(here)}`, { email, create_user: false, code_challenge: await challenge(), code_challenge_method: 's256' })
+    } catch (err) {
+      // Nobody should learn here whether someone else has an account
+      if (!['otp_disabled', 'signup_disabled', 'user_not_found'].includes(err.code)) throw err
+    }
+    $('sent').textContent = email
+    $('code').value = ''
+    show('code-form')
+  })
+}
+$('code-form').onsubmit = (e) => {
+  e.preventDefault()
+  attempt(async () => signedIn(await call('/auth/v1/verify', { type: 'email', email: $('sent').textContent, token: $('code').value.replaceAll(' ', '') })),
+    (err) => (err.status && err.status !== 429 ? 'This code is wrong or too old.' : explain(err)))
+}
+document.querySelector('.back').onclick = () => { fail(''); show('signin') }
+$('delete').onclick = () => attempt(async () => {
+  await call('/rest/v1/rpc/delete_account', {})
+  token = null
+  show('done')
+}, (e) => (e.status === 401 ? 'You were signed in for too long. Reload this page and sign in again.' : `${explain(e)} Your account was not deleted.`))
+$('cancel').onclick = () => attempt(async () => {
+  await call('/auth/v1/logout?scope=local').catch(() => {})
+  token = null
+  show('signin')
+})
+$('app').onchange = () => { app = APPS.find((a) => a.id === $('app').value); useApp() }
+
+$('names').textContent = APPS.map((a) => a.name).join(', ')
+$('app').append(...APPS.map((a) => new Option(a.name, a.id, false, a === app)))
+useApp()
+sessionStorage.removeItem('delete-account')
+history.replaceState(null, '', location.pathname) // The code in the address works once and should not stay there
+const failed = 'Signing in did not work. Try again in this same browser.'
+if (asked.get('code') && memory.verifier) {
+  attempt(async () => signedIn(await call('/auth/v1/token?grant_type=pkce', { auth_code: asked.get('code'), code_verifier: memory.verifier })), (e) => { show('signin'); return e.status ? failed : explain(e) })
+} else {
+  show('signin')
+  if (asked.get('code') || asked.get('error')) fail(failed)
+}
+</script>
+</body>
+</html>
