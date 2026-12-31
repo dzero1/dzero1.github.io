@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yestie: bring back the hobby you used to love</title>
+<meta name="description" content="Yestie helps you pick up an old hobby again, with one small task a day that fits your week. Photography, guitar, piano, drawing and more.">
+<link rel="canonical" href="https://dzero1.github.io/yestie/">
+<link rel="icon" href="images/icon.png">
+<meta name="theme-color" content="#c6b5e7">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yestie: bring back the hobby you used to love">
+<meta property="og:description" content="One small task a day that fits your week.">
+<meta property="og:url" content="https://dzero1.github.io/yestie/">
+<meta property="og:image" content="https://dzero1.github.io/yestie/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="images/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: Manrope; src: url(images/manrope.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+  :root { --ink: #3a2350; --soft: #624a7a; --sky: #c6b5e7; --mist: #e6d6f8; --paper: #fbf8ff; --ember: #c2410c; --night: #2c1a3f; color-scheme: light; }
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { background: var(--paper); color: var(--ink); font: 500 18px/1.6 Manrope, system-ui, sans-serif; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+  h1, h2, h3 { line-height: 1.12; letter-spacing: -0.025em; text-wrap: balance; }
+  h1 { font-size: clamp(2.7rem, 6.4vw, 4.6rem); font-weight: 800; }
+  h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 800; }
+  h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+  p { text-wrap: pretty; }
+
+  .hero { background: linear-gradient(var(--sky), var(--mist)); overflow: hidden; }
+  .name { display: flex; align-items: center; gap: 12px; padding-top: 24px; font-weight: 800; font-size: 1.35rem; letter-spacing: -0.02em; }
+  .name img { width: 44px; border-radius: 12px; }
+  .hero .wrap > div { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 24px; padding: 40px 0 56px; }
+  .hero p { font-size: 1.25rem; margin: 22px 0 30px; max-width: 30em; }
+  .soon { display: inline-block; background: var(--ink); color: #fff; font-weight: 700; padding: 15px 26px; border-radius: 16px; text-decoration: none; }
+  span.soon { background: #ffffff8c; color: var(--ink); border-radius: 999px; padding: 10px 20px; }
+  .ember { position: relative; }
+  .ember img { position: relative; animation: hop 3.6s ease-in-out infinite; transform-origin: 50% 96%; }
+  .ember::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: 0; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, #7a3f8688, #7a3f8600); }
+  @keyframes hop { 0%, 100% { transform: none; } 45% { transform: translateY(-9px) scale(0.995, 1.01); } }
+
+  section { padding: clamp(64px, 9vw, 112px) 0; }
+  .phone { border: 7px solid var(--night); border-radius: 34px; overflow: hidden; background: var(--night); box-shadow: 0 24px 48px -18px #3a235066; }
+  .phone img { border-radius: 26px; width: 100%; }
+
+  .steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 48px; counter-reset: step; }
+  .steps h3 { margin: 26px 0 6px; }
+  .steps h3::before { counter-increment: step; content: counter(step) ". "; color: var(--ember); }
+  .steps p, .good p { color: var(--soft); }
+
+  .hobbies { background: var(--mist); }
+  .hobbies ul { list-style: none; padding: 0; margin-top: 30px; display: flex; flex-wrap: wrap; gap: 6px 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; font-size: clamp(1.5rem, 3.6vw, 2.5rem); }
+  .hobbies li:nth-child(even) { color: #8a4a1d; }
+
+  .good { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .good dl { margin-top: 34px; display: grid; gap: 24px; }
+  .good dt { font-weight: 700; font-size: 1.2rem; }
+  .good dd { margin: 2px 0 0; color: var(--soft); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  .pair .phone:last-child { margin-top: 56px; }
+  .swap .pair { order: -1; }
+
+  .private { background: var(--night); color: #f3eafc; }
+  .private .wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; }
+  .private ul { padding-left: 1.1em; display: grid; gap: 14px; }
+  .private li::marker { color: #ff9a5c; }
+
+  .last { text-align: center; background: linear-gradient(var(--mist), var(--sky)); }
+  .last img { width: 190px; margin: 0 auto 18px; }
+  .last p { margin: 14px 0 28px; font-size: 1.15rem; }
+  footer { background: var(--sky); padding: 0 0 calc(32px + env(safe-area-inset-bottom, 0px)); font-size: 0.95rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 4px 26px; align-items: center; border-top: 1px solid #3a235033; padding-top: 18px; }
+  footer span { margin-right: auto; }
+  footer a { display: inline-flex; align-items: center; min-height: 44px; }
+
+  @media (max-width: 800px) {
+    .hero .wrap > div, .good, .private .wrap { grid-template-columns: 1fr; }
+    .hero .wrap > div { padding-top: 28px; }
+    .ember { width: min(330px, 86%); margin-inline: auto; }
+    .steps { grid-template-columns: 1fr; gap: 56px; }
+    .steps .phone { width: min(280px, 82%); margin-inline: auto; }
+    .good { gap: 44px; } .private .wrap { gap: 24px; }
+    .swap .pair { order: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ember img { animation: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="name" style="margin:0;font-size:1.35rem"><img src="images/icon.png" alt="" width="44" height="44">Yestie</p>
+    <div>
+      <div>
+        <h1>Bring back the hobby you used to love</h1>
+        <p>The camera in the drawer. The guitar behind the door. Yestie helps you pick it up again, with one small task a day that fits your week.</p>
+        <!-- When the app is in the store, change this span to: <a class="soon" href="https://play.google.com/store/apps/details?id=com.devloop.yestie">Get it on Google Play</a> (also at the end of the page) -->
+        <span class="soon">Coming soon to Google Play</span>
+      </div>
+      <div class="ember"><img src="images/ember.webp" alt="The Yestie character: a small, smiling flame with its arms in the air" width="800" height="800" fetchpriority="high"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2>From “I used to” to “I just did”</h2>
+      <ol class="steps">
+        <li><div class="phone"><img src="images/hobby.webp" alt="Choosing a hobby in Yestie" width="600" height="1169" loading="lazy"></div>
+          <h3>Say what you miss</h3><p>Tell Yestie your hobby, how long it has been, and how much time you have.</p></li>
+        <li><div class="phone"><img src="images/plan.webp" alt="A photography plan with a task for each day" width="600" height="1169" loading="lazy"></div>
+          <h3>Get your plan</h3><p>30, 50 or 60 sessions at your level. Every day, only weekends, or the days you choose.</p></li>
+        <li><div class="phone"><img src="images/today.webp" alt="Today's task, with a timer and a five minute version" width="600" height="1169" loading="lazy"></div>
+          <h3>Do one small task</h3><p>Open the app, do today's task, and get on with your day.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="hobbies">
+    <div class="wrap">
+      <h2>Which one is yours?</h2>
+      <ul><li>Photography</li><li>Guitar</li><li>Piano</li><li>Drawing</li><li>Watercolour</li><li>Creative writing</li><li>Cooking</li><li>Knitting and crochet</li><li>Gardening</li><li>Running</li></ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap good">
+      <div>
+        <h2>Made for real weeks</h2>
+        <dl>
+          <div><dt>Missed a day?</dt><dd>The whole plan moves along with you. Nothing piles up.</dd></div>
+          <div><dt>Only five minutes?</dt><dd>Every task has a short version, and it still counts.</dd></div>
+          <div><dt>Not in the mood for this one?</dt><dd>Swap it for another task that fits.</dd></div>
+          <div><dt>Need a nudge?</dt><dd>Set a reminder for the time that suits you, and watch your flame grow as you keep going.</dd></div>
+        </dl>
+      </div>
+      <div class="pair">
+        <div class="phone"><img src="images/flame.webp" alt="A cheerful message after finishing a day, with three flames" width="600" height="1169" loading="lazy"></div>
+        <div class="phone"><img src="images/home.webp" alt="Two challenges side by side on the home screen" width="600" height="1169" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap good swap">
+      <div>
+        <h2>See how far you came</h2>
+        <dl>
+          <div><dt>Keep a memory of each day</dt><dd>A photo, a line of text, or a recording if you play guitar or piano.</dd></div>
+          <div><dt>Then and now</dt><dd>Put your first and your latest side by side.</dd></div>
+          <div><dt>One picture to share</dt><dd>Turn your challenge into a collage for the people who cheer for you.</dd></div>
+          <div><dt>Keep going afterwards</dt><dd>Go one level up, or continue once a week.</dd></div>
+        </dl>
+      </div>
+      <div class="pair">
+        <div class="phone"><img src="images/memories.webp" alt="A diary with photos and notes from a photography challenge" width="600" height="1169" loading="lazy"></div>
+        <div class="phone"><img src="images/share.webp" alt="A collage of nine photos, ready to share" width="600" height="1169" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="private">
+    <div class="wrap">
+      <h2>Your hobby is nobody else's business</h2>
+      <ul>
+        <li>No account needed, and it works without internet.</li>
+        <li>No ads and no tracking.</li>
+        <li>Your photos and recordings stay on your phone.</li>
+        <li>Sign in only if you want your challenges on your other devices. You can delete your account at any time.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="last">
+    <div class="wrap">
+      <img src="images/ember.webp" alt="" width="800" height="800" loading="lazy">
+      <h2>Your hobby has been waiting for you</h2>
+      <p>Welcome back.</p>
+      <span class="soon">Coming soon to Google Play</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Yestie by Devloop</span>
+    <a href="privacy-policy.html">Privacy policy</a><a href="delete-account.html">Delete your account</a><a href="mailto:info.devloop@gmail.com">info.devloop@gmail.com</a></div>
+</footer>
+</body>
+</html>
